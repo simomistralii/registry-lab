@@ -60,7 +60,7 @@ def test_version(outside: Path) -> None:
 
 
 def test_check_passes_on_the_shipped_data(outside: Path) -> None:
-    assert cli("check", cwd=outside).stdout.startswith("ok: 22 chains, 14 tokens, 4 ABIs")
+    assert cli("check", cwd=outside).stdout.startswith("ok: 27 chains, 14 tokens, 4 ABIs")
 
 
 def test_list_show_and_identify(outside: Path) -> None:
@@ -82,7 +82,7 @@ def test_export_round_trips_into_an_overlay(outside: Path) -> None:
     for key, body in document["tokens"].items():
         (overlay / "tokens" / f"{key}.json").write_text(json.dumps(body), encoding="utf-8")
     (overlay / "sources.json").write_text(json.dumps(document["sources"]), encoding="utf-8")
-    assert cli("check", "--overlay", str(overlay), cwd=outside).stdout.startswith("ok: 22 chains")
+    assert cli("check", "--overlay", str(overlay), cwd=outside).stdout.startswith("ok: 27 chains")
 
 
 def test_overlay_devnet_from_the_command_line(outside: Path) -> None:
