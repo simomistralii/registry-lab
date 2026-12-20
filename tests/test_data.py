@@ -119,7 +119,7 @@ def test_git_sources_are_pinned_to_full_commits(sources: dict[str, Any]) -> None
             assert source["url"] == f"https://github.com/{source['repo']}/blob/{source['commit']}/{source['path']}"
             assert source["raw"].startswith(f"https://raw.githubusercontent.com/{source['repo']}/{source['commit']}/")
         else:
-            assert source["kind"] == "web" and source["url"].startswith("https://") and source["retrieved"]
+            assert source["kind"] in ("web", "live") and source["url"].startswith("https://") and source["retrieved"]
 
 
 def test_the_quote_for_a_genesis_hash_contains_the_hash(raw_chains: dict[str, Any]) -> None:
@@ -153,6 +153,36 @@ def test_unverified_fields_name_real_facts(raw_chains: dict[str, Any]) -> None:
         for item in body["unverified"]:
             assert item["field"] in (*CITED_FACTS[body["family"]], "native.base_unit")
             assert len(item["why"]) > 10
+
+
+def test_live_readings_are_in_the_shape_the_verifier_repeats(
+    raw_chains: dict[str, Any], raw_tokens: dict[str, Any]
+) -> None:
+    import sys
+
+    from .conftest import ROOT
+
+    sys.path.insert(0, str(ROOT / "tools"))
+    import verify_sources
+
+    quotes = [
+        c["quote"]
+        for b in raw_chains.values()
+        for cs in b["provenance"].values()
+        for c in cs
+        if c["source"] == "live-check"
+    ]
+    quotes += [
+        c["quote"]
+        for b in raw_tokens.values()
+        for t in b["tokens"]
+        for cs in t["provenance"].values()
+        for c in cs
+        if c["source"] == "live-check"
+    ]
+    assert len(quotes) == 15  # 4 block-0 readings (Arbitrum, OP) and 11 token decimals
+    for quote in quotes:
+        assert verify_sources._LIVE_BLOCK.fullmatch(quote) or verify_sources._LIVE_DECIMALS.fullmatch(quote), quote
 
 
 def test_shared_genesis_hashes_are_the_documented_pairs(raw_chains: dict[str, Any]) -> None:

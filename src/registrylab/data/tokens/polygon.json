@@ -19,15 +19,14 @@
           {
             "source": "circle-stablecoin-evm-env",
             "quote": "TOKEN_DECIMALS=6"
+          },
+          {
+            "source": "live-check",
+            "quote": "https://polygon-bor-rpc.publicnode.com eth_call 0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359 decimals() = 6"
           }
         ]
       },
-      "unverified": [
-        {
-          "field": "decimals",
-          "why": "not read from the deployed contract (node hosts were out of reach); Circle's deployment default is 6"
-        }
-      ]
+      "unverified": []
     }
   ]
 }

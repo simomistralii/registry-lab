@@ -37,12 +37,7 @@
   "notes": [
     "Block 0 is the legacy (pre-Bedrock) genesis. The Superchain Registry's Bedrock genesis is block 105235063, hash 0xdbf6a80fef073de06add9b0d14026d6e5a86c85f6d102c36d3d8e9cf89c2afd3."
   ],
-  "unverified": [
-    {
-      "field": "genesis.hash",
-      "why": "block 0 is stated by one source only (Foundry)"
-    }
-  ],
+  "unverified": [],
   "provenance": {
     "chain_id": [
       {
@@ -70,6 +65,14 @@
       {
         "source": "foundry-cast",
         "quote": "\"0x7ca38a1916c42007829c55e69d3e9a73265554b586a499015373241b8a3fa48b\","
+      },
+      {
+        "source": "live-check",
+        "quote": "https://mainnet.optimism.io eth_getBlockByNumber 0x0 hash = 0x7ca38a1916c42007829c55e69d3e9a73265554b586a499015373241b8a3fa48b"
+      },
+      {
+        "source": "live-check",
+        "quote": "https://optimism-rpc.publicnode.com eth_getBlockByNumber 0x0 hash = 0x7ca38a1916c42007829c55e69d3e9a73265554b586a499015373241b8a3fa48b"
       }
     ],
     "slip44": [

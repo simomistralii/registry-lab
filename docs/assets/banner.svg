@@ -48,10 +48,10 @@
 <text x="74" y="208" font-size="32" fill="#2ee6d6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="700">22</text>
 <text x="74" y="232" font-size="13" fill="#8d9bbd" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">chains</text>
 <rect x="208" y="166" width="136" height="78" rx="12" fill="#111a30" stroke="#1d2742"/>
-<text x="224" y="208" font-size="32" fill="#2ee6d6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="700">246</text>
+<text x="224" y="208" font-size="32" fill="#2ee6d6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="700">260</text>
 <text x="224" y="232" font-size="13" fill="#8d9bbd" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">citations</text>
 <rect x="358" y="166" width="136" height="78" rx="12" fill="#111a30" stroke="#1d2742"/>
-<text x="374" y="208" font-size="32" fill="#2ee6d6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="700">44</text>
+<text x="374" y="208" font-size="32" fill="#2ee6d6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="700">45</text>
 <text x="374" y="232" font-size="13" fill="#8d9bbd" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">sources</text>
 <rect x="508" y="166" width="136" height="78" rx="12" fill="#111a30" stroke="#1d2742"/>
 <text x="524" y="208" font-size="32" fill="#2ee6d6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="700">7</text>

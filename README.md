@@ -45,9 +45,10 @@ can be re-derived, the tests derive it again.
 | **Chains** | <!-- n:chains -->22<!-- /n --> (<!-- n:mainnets -->11<!-- /n --> mainnets): Bitcoin, Litecoin, Dogecoin, Ethereum, BNB Smart Chain, Polygon, Arbitrum, OP Mainnet, Base, Avalanche, Solana, and their test networks |
 | **Tokens** | <!-- n:tokens -->14<!-- /n --> deployments of USDC and USDT, addresses checksummed |
 | **ABIs** | <!-- n:abis -->4<!-- /n -->: ERC-20, ERC-165, ERC-721, ERC-1155, generated from the ERC documents |
-| **Evidence** | <!-- n:citations -->246<!-- /n --> citations into <!-- n:sources -->44<!-- /n --> sources, <!-- n:pinned -->42<!-- /n --> of them pinned to a commit |
+| **Live** | every public endpoint asked which chain it serves, every token's `decimals()` read from its contract, weekly in CI |
+| **Evidence** | <!-- n:citations -->260<!-- /n --> citations into <!-- n:sources -->45<!-- /n --> sources, <!-- n:pinned -->42<!-- /n --> of them pinned to a commit |
 | **Re-derived** | <!-- n:rederived -->7<!-- /n --> Bitcoin-family genesis hashes recomputed from their headers; every CAIP-2 id; every interface id |
-| **Admitted** | <!-- n:unverified -->19<!-- /n --> facts listed as unverified, with the reason, instead of guessed |
+| **Admitted** | <!-- n:unverified -->6<!-- /n --> facts listed as unverified, with the reason, instead of guessed |
 | **Runs on** | Python 3.10 to 3.14, standard library only |
 
 ## Quick start
@@ -131,12 +132,12 @@ devnet) would have started a sixth table.
 | Bitcoin | `bitcoin` | `bip122:000000000019d6689c085ae165831e93` | genesis 0000000000… | BTC | own node |
 | Dogecoin ¹ | `dogecoin` | `bip122:1a91e3dace36e2be3bf030a65679fe82` | genesis 1a91e3dace… | DOGE | own node |
 | Litecoin ¹ | `litecoin` | `bip122:12a765e31ffd4059bada1e25190f6e98` | genesis 12a765e31f… | LTC | own node |
-| Arbitrum One ¹ | `arbitrum` | `eip155:42161` | chain ID 42161 | ETH | 2 |
+| Arbitrum One | `arbitrum` | `eip155:42161` | chain ID 42161 | ETH | 2 |
 | Avalanche C-Chain | `avalanche` | `eip155:43114` | chain ID 43114 | AVAX | 2 |
 | Base | `base` | `eip155:8453` | chain ID 8453 | ETH | 2 |
 | BNB Smart Chain | `bnb` | `eip155:56` | chain ID 56 | BNB | 2 |
 | Ethereum | `ethereum` | `eip155:1` | chain ID 1 | ETH | 2 |
-| OP Mainnet ¹ | `optimism` | `eip155:10` | chain ID 10 | ETH | 2 |
+| OP Mainnet | `optimism` | `eip155:10` | chain ID 10 | ETH | 2 |
 | Polygon PoS | `polygon` | `eip155:137` | chain ID 137 | POL | 2 |
 | Solana | `solana` | `solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp` | genesis 5eykt4UsFv… | SOL | 1 |
 | Bitcoin regtest ¹ | `bitcoin-regtest` | `bip122:0f9188f13cb7b2c71f2a335e3a4fc328` | genesis 0f9188f13c… | BTC | own node |
@@ -146,7 +147,7 @@ devnet) would have started a sixth table.
 | Avalanche Fuji C-Chain | `avalanche-fuji` | `eip155:43113` | chain ID 43113 | AVAX | 2 |
 | BNB Smart Chain testnet (Chapel) | `bnb-testnet` | `eip155:97` | chain ID 97 | tBNB | 2 |
 | Ethereum Hoodi | `ethereum-hoodi` | `eip155:560048` | chain ID 560048 | ETH | 1 |
-| Ethereum Sepolia | `ethereum-sepolia` | `eip155:11155111` | chain ID 11155111 | ETH | 2 |
+| Ethereum Sepolia | `ethereum-sepolia` | `eip155:11155111` | chain ID 11155111 | ETH | 1 |
 | Polygon Amoy | `polygon-amoy` | `eip155:80002` | chain ID 80002 | POL | 2 |
 | Solana devnet | `solana-devnet` | `solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1` | genesis EtWTRABZaY… | SOL | 1 |
 | Solana testnet | `solana-testnet` | `solana:4uhcVJyU9pJkvQyS88uRDiswHXSCkY3z` | genesis 4uhcVJyU9p… | SOL | 1 |
@@ -244,32 +245,22 @@ Said plainly, generated from the data:
 <!-- unverified:start -->
 - **dogecoin** `native.base_unit`: 'koinu' is the community name; no pinned source states it.
 - **litecoin** `native.base_unit`: 'litoshi' is the community name; no pinned source states it.
-- **arbitrum** `genesis.hash`: one source only (Foundry); no Offchain Labs file pins it.
-- **arbitrum USDC** `decimals`: not read from the deployed contract (node hosts were out of reach); Circle's deployment default is 6.
-- **avalanche USDC** `decimals`: not read from the deployed contract (node hosts were out of reach); Circle's deployment default is 6.
-- **avalanche USDT** `decimals`: not read from the deployed contract and not stated in a pinned source.
-- **base USDC** `decimals`: not read from the deployed contract (node hosts were out of reach); Circle's deployment default is 6.
-- **ethereum USDC** `decimals`: not read from the deployed contract (node hosts were out of reach); Circle's deployment default is 6.
-- **ethereum USDT** `decimals`: not read from the deployed contract and not stated in a pinned source.
-- **optimism** `genesis.hash`: block 0 is stated by one source only (Foundry).
-- **optimism USDC** `decimals`: not read from the deployed contract (node hosts were out of reach); Circle's deployment default is 6.
-- **polygon USDC** `decimals`: not read from the deployed contract (node hosts were out of reach); Circle's deployment default is 6.
 - **bitcoin-regtest** `native.symbol`: test coins use the mainnet unit name; no source gives them a symbol of their own.
 - **bitcoin-signet** `native.symbol`: test coins use the mainnet unit name; no source gives them a symbol of their own.
 - **bitcoin-testnet3** `native.symbol`: test coins use the mainnet unit name; no source gives them a symbol of their own.
 - **bitcoin-testnet4** `native.symbol`: test coins use the mainnet unit name; no source gives them a symbol of their own.
-- **avalanche-fuji USDC** `decimals`: not read from the deployed contract (node hosts were out of reach); Circle's deployment default is 6.
-- **ethereum-sepolia USDC** `decimals`: not read from the deployed contract (node hosts were out of reach); Circle's deployment default is 6.
-- **polygon-amoy USDC** `decimals`: not read from the deployed contract (node hosts were out of reach); Circle's deployment default is 6.
 <!-- unverified:end -->
 
-Also: the public endpoints are the ones the cited registries list, not ones this
-repo has measured. Node hosts were out of reach when the data was gathered, so no
-value here was read from a live node; that is what `identity_checks()` is for.
-Circle's and Tether's address pages are web pages, not pinned files: each
-address there was read on the date in `sources.json`, every EVM address passes
-its EIP-55 checksum, and the Solana mints are confirmed by the Solana Labs token
-list as a second source.
+The public endpoints are the ones the cited registries list. On 2026-12-20
+`tools/live_check.py` asked every one of them from GitHub Actions: all 15 chains
+with public endpoints answered with the registry's chain ID and block 0 hash
+(Solana: genesis hash), and every EVM token contract returned the registered
+`decimals()`. Those readings are cited as the `live-check` source and repeated
+weekly. Two publicnode endpoints (Base, BNB) refused GitHub's runners with 403
+that day; `rpc.sepolia.org` answered 404 and is no longer listed. Circle's and
+Tether's address pages are web pages, not pinned files: the weekly workflow
+re-reads them, every EVM address passes its EIP-55 checksum, and the Solana
+mints are confirmed by the Solana Labs token list as a second source.
 
 Findings that matter for the other labs, from building this:
 
@@ -279,6 +270,8 @@ Findings that matter for the other labs, from building this:
   `mainnet-beta` name deprecated.
 - `bsc-dataseed.bnbchain.org` and `polygon-rpc.com`, used as defaults elsewhere,
   are not in the ethereum-lists entries for those chains, so they are not here.
+- Ethereum and Ethereum Classic share a genesis block, and so do Avalanche and
+  Fuji: a health check that compares only the genesis hash accepts the wrong chain.
 
 ## Sources
 
@@ -287,6 +280,7 @@ Findings that matter for the other labs, from building this:
 | --- | --- | --- |
 | [Bitcoin Core chain parameters](https://github.com/bitcoin/bitcoin/blob/fa1cd87f2223bfa5617cb7c583c826ddf34a3a87/src/kernel/chainparams.cpp) | `fa1cd87f22` | 43 |
 | [SLIP-44 registered coin types](https://github.com/satoshilabs/slips/blob/c17ce8f8e7d9efd98817f39d75e35db644cd0d1f/slip-0044.md) | `c17ce8f8e7` | 28 |
+| [tools/live_check.py against public nodes (GitHub Actions)](https://github.com/simomistralii/registry-lab/actions/runs/50602245679) | read 2026-12-20 | 15 |
 | [Circle: USDC contract addresses](https://developers.circle.com/stablecoins/usdc-contract-addresses) | read 2026-12-20 | 11 |
 | [Circle stablecoin-evm deployment defaults](https://github.com/circlefin/stablecoin-evm/blob/fc85788bc7c23cefe3df1a757133048bfddadeaa/.env.example) | `fc85788bc7` | 9 |
 | [Dogecoin Core chain parameters](https://github.com/dogecoin/dogecoin/blob/13ab626ec4d18fdf4e6c82eac8b84e8831cbc667/src/chainparams.cpp) | `13ab626ec4` | 9 |
@@ -300,7 +294,6 @@ Findings that matter for the other labs, from building this:
 | [Bitcoin Core chain names](https://github.com/bitcoin/bitcoin/blob/fa1cd87f2223bfa5617cb7c583c826ddf34a3a87/src/util/chaintype.cpp) | `fa1cd87f22` | 5 |
 | [ethereum-lists/chains: eip155-1](https://github.com/ethereum-lists/chains/blob/9208aeeacc41ec990b8f156434000c4f1ddd95e6/_data/chains/eip155-1.json) | `9208aeeacc` | 5 |
 | [ethereum-lists/chains: eip155-10](https://github.com/ethereum-lists/chains/blob/9208aeeacc41ec990b8f156434000c4f1ddd95e6/_data/chains/eip155-10.json) | `9208aeeacc` | 5 |
-| [ethereum-lists/chains: eip155-11155111](https://github.com/ethereum-lists/chains/blob/9208aeeacc41ec990b8f156434000c4f1ddd95e6/_data/chains/eip155-11155111.json) | `9208aeeacc` | 5 |
 | [ethereum-lists/chains: eip155-137](https://github.com/ethereum-lists/chains/blob/9208aeeacc41ec990b8f156434000c4f1ddd95e6/_data/chains/eip155-137.json) | `9208aeeacc` | 5 |
 | [ethereum-lists/chains: eip155-42161](https://github.com/ethereum-lists/chains/blob/9208aeeacc41ec990b8f156434000c4f1ddd95e6/_data/chains/eip155-42161.json) | `9208aeeacc` | 5 |
 | [ethereum-lists/chains: eip155-43113](https://github.com/ethereum-lists/chains/blob/9208aeeacc41ec990b8f156434000c4f1ddd95e6/_data/chains/eip155-43113.json) | `9208aeeacc` | 5 |
@@ -311,6 +304,7 @@ Findings that matter for the other labs, from building this:
 | [ethereum-lists/chains: eip155-97](https://github.com/ethereum-lists/chains/blob/9208aeeacc41ec990b8f156434000c4f1ddd95e6/_data/chains/eip155-97.json) | `9208aeeacc` | 5 |
 | [Polygon Bor genesis hashes](https://github.com/maticnetwork/bor/blob/e479c006fe3df826ab12d65f7b76050c31180cdb/params/config.go) | `e479c006fe` | 4 |
 | [CAIP-2 for BIP-122 chains](https://github.com/ChainAgnostic/namespaces/blob/30e7faf3b61dc96fdf69117be91f330686859aaf/bip122/caip2.md) | `30e7faf3b6` | 4 |
+| [ethereum-lists/chains: eip155-11155111](https://github.com/ethereum-lists/chains/blob/9208aeeacc41ec990b8f156434000c4f1ddd95e6/_data/chains/eip155-11155111.json) | `9208aeeacc` | 4 |
 | [ethereum-lists/chains: eip155-560048](https://github.com/ethereum-lists/chains/blob/9208aeeacc41ec990b8f156434000c4f1ddd95e6/_data/chains/eip155-560048.json) | `9208aeeacc` | 4 |
 | [Avalanche Rosetta configuration](https://github.com/ava-labs/avalanche-rosetta/blob/cd994a4770e80de1ebe034953d41cebcabfba987/README.md) | `cd994a4770` | 3 |
 | [CAIP-2 for Solana](https://github.com/ChainAgnostic/namespaces/blob/30e7faf3b61dc96fdf69117be91f330686859aaf/solana/caip2.md) | `30e7faf3b6` | 3 |

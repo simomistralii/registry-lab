@@ -25,11 +25,6 @@
       "url": "https://ethereum-sepolia-rpc.publicnode.com",
       "kind": "public",
       "label": "publicnode"
-    },
-    {
-      "url": "https://rpc.sepolia.org",
-      "kind": "public",
-      "label": "rpc.sepolia.org"
     }
   ],
   "bitcoin": null,
@@ -74,10 +69,6 @@
       {
         "source": "chainlist-11155111",
         "quote": "\"https://ethereum-sepolia-rpc.publicnode.com\""
-      },
-      {
-        "source": "chainlist-11155111",
-        "quote": "\"https://rpc.sepolia.org\""
       }
     ]
   }

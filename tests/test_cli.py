@@ -109,8 +109,8 @@ def test_sources() -> None:
     assert code == 0
     assert "https://github.com/bitcoin/bitcoin/blob/" in out
     assert "> assert(consensus.hashGenesisBlock == uint256{" in out
-    code, out, _ = run("sources", "optimism")
-    assert "unverified: genesis.hash" in out
+    code, out, _ = run("sources", "litecoin")
+    assert "unverified: native.base_unit" in out
     code, out, _ = run("sources", "arbitrum", "--field", "genesis.hash")
     assert code == 0
     code, out, _ = run("sources", "litecoin", "--field", "native.base_unit")

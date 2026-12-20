@@ -100,7 +100,8 @@ def test_identity_check_matching(reg) -> None:  # type: ignore[no-untyped-def]
 def test_optimism_checks_its_block_zero(reg) -> None:  # type: ignore[no-untyped-def]
     op = reg.chain("optimism")
     assert op.genesis_hash == op.genesis.hash
-    assert op.is_unverified("genesis.hash")
+    assert not op.is_unverified("genesis.hash")
+    assert {c.source for c in op.provenance["genesis.hash"]} == {"foundry-cast", "live-check"}
 
 
 def test_rpc_urls(reg) -> None:  # type: ignore[no-untyped-def]

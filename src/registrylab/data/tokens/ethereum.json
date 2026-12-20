@@ -19,15 +19,14 @@
           {
             "source": "circle-stablecoin-evm-env",
             "quote": "TOKEN_DECIMALS=6"
+          },
+          {
+            "source": "live-check",
+            "quote": "https://ethereum-rpc.publicnode.com eth_call 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48 decimals() = 6"
           }
         ]
       },
-      "unverified": [
-        {
-          "field": "decimals",
-          "why": "not read from the deployed contract (node hosts were out of reach); Circle's deployment default is 6"
-        }
-      ]
+      "unverified": []
     },
     {
       "symbol": "USDT",
@@ -42,14 +41,15 @@
             "source": "tether-protocols",
             "quote": "0xdAC17F958D2ee523a2206206994597C13D831ec7"
           }
+        ],
+        "decimals": [
+          {
+            "source": "live-check",
+            "quote": "https://ethereum-rpc.publicnode.com eth_call 0xdAC17F958D2ee523a2206206994597C13D831ec7 decimals() = 6"
+          }
         ]
       },
-      "unverified": [
-        {
-          "field": "decimals",
-          "why": "not read from the deployed contract and not stated in a pinned source"
-        }
-      ]
+      "unverified": []
     }
   ]
 }

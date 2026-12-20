@@ -19,15 +19,14 @@
           {
             "source": "circle-stablecoin-evm-env",
             "quote": "TOKEN_DECIMALS=6"
+          },
+          {
+            "source": "live-check",
+            "quote": "https://ethereum-sepolia-rpc.publicnode.com eth_call 0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238 decimals() = 6"
           }
         ]
       },
-      "unverified": [
-        {
-          "field": "decimals",
-          "why": "not read from the deployed contract (node hosts were out of reach); Circle's deployment default is 6"
-        }
-      ]
+      "unverified": []
     }
   ]
 }

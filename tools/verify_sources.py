@@ -10,6 +10,13 @@ registry is wrong. Read the report before deciding which.
     python tools/verify_sources.py              # fetch and check everything
     python tools/verify_sources.py --git-only   # skip the unpinned web pages
     python tools/verify_sources.py --cache DIR  # read git files from DIR/<repo>/<path>
+    python tools/verify_sources.py --live       # also repeat the live node readings the data cites
+
+A ``live`` source is a reading taken from a public node by ``tools/live_check.py``.
+Its quotes have one of two shapes, and ``--live`` asks the node again:
+
+    <endpoint> eth_getBlockByNumber 0x0 hash = <hash>
+    <endpoint> eth_call <token address> decimals() = <n>
 
 Needs the network (raw.githubusercontent.com and the two web hosts). The test
 suite never runs it; the scheduled ``verify-sources`` workflow does.
@@ -57,6 +64,26 @@ def fetch(url: str) -> str:
     return body.decode("utf-8", errors="replace")
 
 
+_LIVE_BLOCK = re.compile(r"^(https://\S+) eth_getBlockByNumber (0x[0-9a-f]+) hash = (0x[0-9a-f]{64})$")
+_LIVE_DECIMALS = re.compile(r"^(https://\S+) eth_call (0x[0-9a-fA-F]{40}) decimals\(\) = (\d+)$")
+
+
+def live_quote_holds(quote: str, call: Any) -> bool:
+    """Ask the node in *quote* the same question again; ``call(url, method, params)`` does the asking."""
+    block = _LIVE_BLOCK.fullmatch(quote)
+    if block:
+        url, number, expected = block.groups()
+        result = call(url, "eth_getBlockByNumber", [number, False])
+        return isinstance(result, dict) and str(result.get("hash", "")).lower() == expected
+    decimals = _LIVE_DECIMALS.fullmatch(quote)
+    if decimals:
+        url, address, expected = decimals.groups()
+        data = "0x313ce567"  # decimals()
+        result = call(url, "eth_call", [{"to": address, "data": data}, "latest"])
+        return isinstance(result, str) and result.startswith("0x") and int(result, 16) == int(expected)
+    raise ValueError(f"not a live-check quote: {quote!r}")
+
+
 def page_text(raw: str) -> str:
     text = re.sub(r"<(script|style)\b.*?</\1>", " ", raw, flags=re.S | re.I)
     return html.unescape(re.sub(r"<[^>]+>", " ", text))
@@ -66,6 +93,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--git-only", action="store_true")
     parser.add_argument("--cache", type=Path)
+    parser.add_argument("--live", action="store_true", help="repeat the cited live node readings")
     args = parser.parse_args(argv)
     sources = json.loads((DATA / "sources.json").read_text(encoding="utf-8"))
     cites = citations()
@@ -79,6 +107,28 @@ def main(argv: list[str] | None = None) -> int:
             continue
         if source["kind"] == "web" and args.git_only:
             print(f"skip {sid} (web page, not pinned)")
+            continue
+        if source["kind"] == "live":
+            if not args.live:
+                print(f"skip {sid} (node readings; use --live)")
+                continue
+            from live_check import rpc
+
+            bad = []
+            for where, quote in cites[sid]:
+                try:
+                    if not live_quote_holds(quote, lambda url, method, params: rpc(url, method, params, 30)):
+                        bad.append((where, quote, "the node now answers differently"))
+                except Exception as exc:  # a node that is down is reported, not fatal on its own
+                    bad.append((where, quote, f"unreachable: {exc}"[:160]))
+            wrong = [b for b in bad if not b[2].startswith("unreachable")]
+            print(
+                f"{'ok  ' if not wrong else 'FAIL'} {sid}: {len(cites[sid]) - len(bad)}/{len(cites[sid])} readings "
+                "repeated"
+            )
+            for where, quote, why in bad:
+                print(f"     {why} for {where}: {quote}")
+            failures += len(wrong)
             continue
         try:
             if source["kind"] == "git" and args.cache is not None:

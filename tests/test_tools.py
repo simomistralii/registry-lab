@@ -152,3 +152,21 @@ def test_live_check_solana_and_json(monkeypatch: pytest.MonkeyPatch, capsys: pyt
     assert live_check.main(["sol", "--json"]) == 0
     rows = json.loads(capsys.readouterr().out)
     assert [row["status"] for row in rows] == ["ok"]
+
+
+def test_live_quotes_are_asked_again() -> None:
+    genesis = "0x" + "ab" * 32
+    block = f"https://node.example eth_getBlockByNumber 0x0 hash = {genesis}"
+    decimals = "https://node.example eth_call 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48 decimals() = 6"
+    calls: list[tuple[str, str, list[object]]] = []
+
+    def node(url: str, method: str, params: list[object]) -> object:
+        calls.append((url, method, params))
+        return {"hash": genesis.upper().replace("0X", "0x")} if method == "eth_getBlockByNumber" else "0x06"
+
+    assert verify_sources.live_quote_holds(block, node)
+    assert verify_sources.live_quote_holds(decimals, node)
+    assert calls[1][2] == [{"to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48", "data": "0x313ce567"}, "latest"]
+    assert not verify_sources.live_quote_holds(decimals.replace("= 6", "= 18"), node)
+    with pytest.raises(ValueError, match="not a live-check quote"):
+        verify_sources.live_quote_holds("anything else", node)

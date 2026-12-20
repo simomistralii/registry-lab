@@ -35,14 +35,9 @@
   ],
   "bitcoin": null,
   "notes": [
-    "Block 0 is the pre-Nitro (Classic) genesis; Nitro took over at a later block."
+    "Block 0 is the pre-Nitro (Classic) genesis; Nitro took over at a later block. One file states it (Foundry); two public nodes returned the same hash on 2026-12-20."
   ],
-  "unverified": [
-    {
-      "field": "genesis.hash",
-      "why": "one source only (Foundry); no Offchain Labs file pins it"
-    }
-  ],
+  "unverified": [],
   "provenance": {
     "chain_id": [
       {
@@ -66,6 +61,14 @@
       {
         "source": "foundry-cast",
         "quote": "\"0x7ee576b35482195fc49205cec9af72ce14f003b9ae69f6ba0faef4514be8b442\","
+      },
+      {
+        "source": "live-check",
+        "quote": "https://arb1.arbitrum.io/rpc eth_getBlockByNumber 0x0 hash = 0x7ee576b35482195fc49205cec9af72ce14f003b9ae69f6ba0faef4514be8b442"
+      },
+      {
+        "source": "live-check",
+        "quote": "https://arbitrum-one-rpc.publicnode.com eth_getBlockByNumber 0x0 hash = 0x7ee576b35482195fc49205cec9af72ce14f003b9ae69f6ba0faef4514be8b442"
       }
     ],
     "slip44": [

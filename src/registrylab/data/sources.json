@@ -377,6 +377,12 @@
     "url": "https://github.com/circlefin/stablecoin-evm/blob/fc85788bc7c23cefe3df1a757133048bfddadeaa/.env.example",
     "raw": "https://raw.githubusercontent.com/circlefin/stablecoin-evm/fc85788bc7c23cefe3df1a757133048bfddadeaa/.env.example"
   },
+  "live-check": {
+    "kind": "live",
+    "title": "tools/live_check.py against public nodes (GitHub Actions)",
+    "url": "https://github.com/simomistralii/registry-lab/actions/runs/50602245679",
+    "retrieved": "2026-12-20"
+  },
   "circle-usdc": {
     "kind": "web",
     "title": "Circle: USDC contract addresses",
