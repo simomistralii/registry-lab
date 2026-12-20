@@ -133,7 +133,9 @@ def test_a_closed_pipe_is_not_an_error(outside: Path) -> None:
     stderr = process.stderr.read().decode()
     process.wait(timeout=60)
     assert "Traceback" not in stderr and "BrokenPipe" not in stderr
-    assert process.returncode == 0
+    # the exit code matters as much as the stderr: on Python 3.14 the closed pipe
+    # surfaced on the interpreter's final flush and exited 120 with a clean stderr
+    assert process.returncode == 0, f"exit {process.returncode} with stderr {stderr!r}"
 
 
 @pytest.mark.skipif(not INSTALLED and shutil.which("registry-lab") is None, reason="console script not installed")
