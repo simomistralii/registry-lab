@@ -54,7 +54,7 @@ can be re-derived, the tests derive it again.
 ## Quick start
 
 ```console
-$ pip install git+https://github.com/simomistralii/registry-lab
+$ pip install registry-lab
 $ registry-lab show polygon
 name          Polygon PoS
 key           polygon (aliases: matic, pol, polygon-pos)
