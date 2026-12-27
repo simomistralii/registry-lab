@@ -16,6 +16,8 @@ from pathlib import Path
 
 import pytest
 
+from registrylab import __version__
+
 ROOT = Path(__file__).resolve().parents[1]
 INSTALLED = os.environ.get("REGISTRYLAB_E2E_INSTALLED") == "1"
 
@@ -56,7 +58,7 @@ def test_imports_the_package_under_test(outside: Path) -> None:
 
 
 def test_version(outside: Path) -> None:
-    assert cli("--version", cwd=outside).stdout.startswith("registry-lab 0.1.0")
+    assert cli("--version", cwd=outside).stdout.startswith(f"registry-lab {__version__}")
 
 
 def test_check_passes_on_the_shipped_data(outside: Path) -> None:
